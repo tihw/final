@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  網頁資料敘事｜D 捲動式（Scrollytelling）範例
+  ============================================================
+  檔案結構：
+    index.html      ← 本檔，內容都在這裡改
+    css/style.css   ← 樣式
+    js/main.js      ← 捲動切換圖表（一般不需要修改）
+
+  頁面骨架：
+    ① Hero｜Hook
+    ② 背景｜Setting
+    ③ Q1 描述現況     （故事的基準）
+    ④ Q2 比較差異     （出現轉折）
+    ⑤ Q3 趨勢或關係   （關鍵發現 Aha Moment）
+    ⑥ 結論｜Next Steps
+    ⑦ 資料來源與方法
+
+  要改的地方都標了「✏️」。
+
+  ============================================================
+-->
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ✏️ 網頁標題 -->
+  <title>專題名稱｜下一代，少了多少？</title>
+  <!-- ✏️ 網頁摘要（分享到社群時會顯示） -->
+  <meta name="description" content="用一句話說明這個專題在講什麼。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+  <!-- ============================================================
+       ① Hero｜Hook：一個反常的數字或問題，讓人想繼續往下看
+       ============================================================ -->
+  <header class="hero">
+    <!-- ✏️ 專題名稱或分類 -->
+    <p class="hero-kicker">視覺設計期末專題｜下一代，少了多少？</p>
+    <!-- ✏️ 整個專題裡最有衝擊力的一個數字 -->
+    <p class="hero-number">少子軌跡</p>
+    <!-- ✏️ 一句話：最反常、最讓人好奇的發現或問題 -->
+    <h1 class="hero-title">13年時間，新生兒減少超過一半。</h1>
+    <!-- ✏️ 補充一句，引導讀者往下看 -->
+    <p class="hero-sub">為什麼會這樣？</p>
+    <a class="scroll-cue" href="#setting">往下捲動 ↓</a>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         ② 背景｜Setting：交代脈絡，讓讀者知道為什麼要在意
+         ============================================================ -->
+    <section class="block" id="setting">
+      <div class="block-inner">
+        <p class="label">背景</p>
+        <!-- ✏️ -->
+        <h2>這個主題為什麼值得關心？</h2>
+        <p>近年來，少子化已成為臺灣經常受到討論的社會議題。然而，這些變化究竟有多明顯？臺灣出生人口又是從什麼時候開始減少的？透過出生人口資料，可以將社會印象轉化為具體數字，觀察臺灣人口變化的速度與幅度，進一步理解少子化對未來社會的影響。</p>
+        <p>本專題以民國93年至114年臺灣全國出生人口數為研究範圍，透過年度數據、趨勢圖與比例圖，呈現二十多年來出生人口的變化，重新認識臺灣少子化的現況。</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ③④⑤ 資料故事：左側圖表固定，右側文字捲過時切換圖表
+         手機版：圖表固定在上方，文字卡片在下方捲動
+         ============================================================ -->
+    <section class="story" id="story" aria-label="資料故事">
+
+      <!-- 固定在畫面上的圖表區 -->
+      <div class="graphic">
+
+        <!-- 進度指示：目前看到第幾個問題，也可以點擊跳轉 -->
+        <nav class="progress" aria-label="故事進度">
+          <button class="progress-dot is-active" type="button" data-target="0">Q1 現況</button>
+          <button class="progress-dot" type="button" data-target="1">Q2 差異</button>
+          <button class="progress-dot" type="button" data-target="2">Q3 趨勢</button>
+        </nav>
+
+        <div class="graphic-stack">
+
+          <!-- 圖表 Q1：描述現況 -->
+          <figure class="chart-slot is-active" data-slot="0">
+            <figcaption class="chart-kicker">Q1｜描述現況</figcaption>
+            <div class="chart-frame chart-frame--auto">
+              <iframe
+                src="https://datawrapper.dwcdn.net/SBawl/5/"
+                title="Q1 圖表：請寫一句圖表說明"
+                aria-label="散佈圖"
+                loading="lazy"
+                scrolling="no"
+                allowfullscreen></iframe>
+              <div class="chart-placeholder" aria-hidden="true">
+                <strong>Q3 圖表放這裡</strong>
+                <span>把 iframe 的 src 換成內嵌網址</span>
+                <code>https://datawrapper.dwcdn.net/…</code>
+              </div>
+            </div>
+          </figure>
+
+          <!-- 圖表 Q2：比較差異 -->
+          <figure class="chart-slot" data-slot="1">
+            <figcaption class="chart-kicker">Q2｜比較差異</figcaption>
+            <div class="chart-frame">
+              <!-- ✏️ -->
+              <iframe
+                src="https://datawrapper.dwcdn.net/v07Xd/2/"
+                title="Q2 圖表：寫一句圖表說明"
+                loading="lazy"
+                allowfullscreen></iframe>
+              <div class="chart-placeholder" aria-hidden="true">
+                <strong>Q2 圖表放這裡</strong>
+                <span>把 iframe 的 src 換成內嵌網址</span>
+                <code>https://flo.uri.sh/visualisation/…/embed</code>
+              </div>
+            </div>
+          </figure>
+
+          <!-- 圖表 Q3：趨勢或關係 -->
+          <figure class="chart-slot" data-slot="2">
+            <figcaption class="chart-kicker">Q3｜趨勢或關係</figcaption>
+            <div class="chart-frame">
+              <!-- ✏️ -->
+              <iframe
+                src="https://datawrapper.dwcdn.net/WxVkk/1/"
+                title="Q3 圖表：請寫一句圖表說明"
+                loading="lazy"
+                allowfullscreen></iframe>
+              <div class="chart-placeholder" aria-hidden="true">
+                <strong>Q3 圖表放這裡</strong>
+                <span>把 iframe 的 src 換成內嵌網址</span>
+                <code>https://datawrapper.dwcdn.net/…</code>
+              </div>
+            </div>
+          </figure>
+
+        </div>
+      </div>
+
+      <!-- 捲動的文字段落：數量要和上面的 chart-slot 一樣 -->
+      <div class="steps">
+
+        <!-- ③ Q1 描述現況：建立基準，「一般情況是這樣」 -->
+        <article class="step" data-step="0">
+          <div class="step-card">
+            <p class="label">Q1｜描述現況</p>
+            <!-- ✏️ 標題直接寫結論，不要寫「圖表一」 -->
+            <h2>從104年開始，出生人數呈現急速下降趨勢</h2>
+            <!-- ✏️ 說明 -->
+            <p>除了101年的高峰之外，出生人數不斷下降。
+              至114年，僅有107,812人出生。</p>
+            <!-- ✏️ 轉場句：把讀者帶到下一個問題。這句最常被省略，但最重要 -->
+            <p class="transition">那麼，整體的差距有多大？</p>
+          </div>
+        </article>
+
+        <!-- ④ Q2 比較差異：出現轉折，「但是這裡不一樣」 -->
+        <article class="step" data-step="1">
+          <div class="step-card">
+            <p class="label">Q2｜比較差異</p>
+            <!-- ✏️ -->
+            <h2>最高和最低共差了105,281人！</h2>
+            <p>扣除突然的波動--即101年的龍年高峰--之後，出生人數的差距仍然顯著。
+              其中最高和最低的差異達105,281人。</p>
+            <!-- ✏️ 轉場句 -->
+            <p class="transition">101年的龍年高峰可否再續？</p>
+          </div>
+        </article>
+
+        <!-- ⑤ Q3 趨勢或關係：關鍵發現 Aha Moment -->
+        <article class="step" data-step="2">
+          <div class="step-card">
+            <p class="label">Q3｜趨勢或關係</p>
+            <!-- ✏️ -->
+            <h2>12年過後，龍年生育傳說可否再續？</h2>
+            <p>民國101年的壬辰年，出生人數達到高峰。民國113年的甲辰年卻與前後幾年無太大差異。</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ⑥ 結論｜Next Steps：所以呢？讀者該知道或做什麼
+         ============================================================ -->
+    <section class="block block--alt" id="conclusion">
+      <div class="block-inner">
+        <p class="label">結論</p>
+        <h2>出生人口的減少，是臺灣未來人口結構與社會發展所面臨的長期挑戰。</h2>
+        <!-- ✏️ 一句話的核心結論（Big Idea） -->
+        <p class="takeaway">從民國93年至114年的出生人口變化可以看出，臺灣出生人口整體呈現長期下降趨勢。
+          民國101年曾達到234,599人的高峰，至民國114年已降至107,812人，減少126,787人，降幅約54.1%。
+          這顯示臺灣少子化問題持續加劇，出生人口不僅逐年減少，
+          也將對未來的人口結構、勞動力供給及社會發展帶來長遠影響。</p>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ⑦ 資料來源與方法：網頁敘事的基本誠信
+         ============================================================ -->
+    <section class="block" id="sources">
+      <div class="block-inner sources">
+        <p class="label">資料來源與方法</p>
+
+        <!-- ✏️ 每張圖的來源與製作工具 -->
+        <h3>資料來源</h3>
+        <ul>
+          <li>Q1：衛生福利部國民健康署，2025，〈出生通報統計資料〉，<a href="#">https://www.hpa.gov.tw/Pages/TopicList.aspx?nodeid=649</a>。製作工具：Datawrapper</li>
+          <li>Q2：衛生福利部國民健康署，2025，〈出生通報統計資料〉，<a href="#">https://www.hpa.gov.tw/Pages/TopicList.aspx?nodeid=649</a>。製作工具：Datawrapper</li>
+          <li>Q3：衛生福利部國民健康署，2025，〈出生通報統計資料〉，<a href="#">https://www.hpa.gov.tw/Pages/TopicList.aspx?nodeid=649</a>。製作工具：Datawrapper</li>
+        </ul>
+
+        <!-- ✏️ -->
+        <h3>處理方式</h3>
+        <ul>
+          <li>1.選取民國93年至114年的全臺年度出生人口數，統一以「人」為單位，並移除西元年份，方便比較。</li>
+          <li>2.以年度作為 X 軸、出生人口作為 Y 軸，建立折線圖。</li>
+          <li>3.計算兩年度的差距，了解長期出生人口的變化。並做長條圖比較。</li>
+          <li>4.分別選取民國99～102年及111～114年的出生人口，計算各年度所占比例。</li>
+        </ul>
+
+        <!-- ✏️ -->
+        <h3>限制</h3>
+        <ul>
+          <li>本資料採用全臺灣出生人口統計，沒有進一步區分縣市、性別、家庭收入或父母年齡等因素。因此，無法判斷哪些地區或族群的出生人口減少最明顯，也不能反映不同家庭的生育狀況。</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <!-- ✏️ 作者資訊 -->
+    <p>作者：洪廷宥｜視覺設計期末作品｜2026</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
